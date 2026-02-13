@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi San Valentín?</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Shadows+Into+Light&display=swap');
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Quicksand', sans-serif;
+        background: #fce4e4;
+        background-image: radial-gradient(circle at 10% 20%, rgba(255, 200, 200, 0.3) 0%, transparent 20%),
+          radial-gradient(circle at 90% 80%, rgba(255, 150, 150, 0.3) 0%, transparent 20%);
+        position: relative;
+        overflow-x: hidden;
+        padding: 20px 0;
+      }
+
+      .post-it {
+        position: absolute;
+        background: #fffa9e;
+        padding: 10px 15px;
+        font-family: 'Shadows Into Light', cursive;
+        font-size: 1.2rem;
+        transform: rotate(var(--rot));
+        box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.1);
+        border-radius: 5px;
+        z-index: 1;
+        opacity: 0.8;
+        animation: floatPostIt 8s infinite ease-in-out;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+
+      @keyframes floatPostIt {
+
+        0%,
+        100% {
+          transform: rotate(var(--rot)) translateY(0);
+        }
+
+        50% {
+          transform: rotate(var(--rot)) translateY(-20px);
+        }
+      }
+
+      .post-it:nth-child(1) {
+        --rot: -5deg;
+        top: 5%;
+        left: 5%;
+      }
+
+      .post-it:nth-child(2) {
+        --rot: 8deg;
+        top: 10%;
+        right: 8%;
+      }
+
+      .post-it:nth-child(3) {
+        --rot: -3deg;
+        bottom: 5%;
+        left: 10%;
+      }
+
+      .post-it:nth-child(4) {
+        --rot: 6deg;
+        bottom: 10%;
+        right: 5%;
+      }
+
+      .container {
+        position: relative;
+        z-index: 10;
+        max-width: 700px;
+        margin: 60px 20px;
+        animation: aparecerSuave 0.8s ease-out;
+      }
+
+      @keyframes aparecerSuave {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .handmade-card {
+        background: #fffdf7;
+        padding: 2.5rem 2rem;
+        border-radius: 20px 20px 40px 40px;
+        box-shadow:
+          0 10px 30px rgba(0, 0, 0, 0.1),
+          0 0 0 2px #ffe2e2,
+          0 0 0 5px #fff,
+          0 0 0 8px #ffe2e2;
+        position: relative;
+        border: 2px dashed #ffaaaa;
+      }
+
+      .handmade-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, transparent 50%, #ffd9d9 50%);
+        border-radius: 0 0 0 20px;
+      }
+
+      .sticker {
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #ffc2c2;
+        color: #b30000;
+        padding: 8px 25px;
+        border-radius: 40px;
+        font-weight: bold;
+        font-size: 1.2rem;
+        box-shadow: 0 5px 0 #ff8080;
+        white-space: nowrap;
+        border: 2px solid white;
+      }
+
+      .header {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .header h1 {
+        font-family: 'Shadows Into Light', cursive;
+        font-size: 4rem;
+        color: #cc3333;
+        margin-bottom: 10px;
+        line-height: 1.2;
+        text-shadow: 3px 3px 0 #ffd9d9;
+      }
+
+      .header p {
+        font-size: 1.3rem;
+        color: #a64d4d;
+        background: #fff0f0;
+        display: inline-block;
+        padding: 5px 20px;
+        border-radius: 40px;
+        border: 1px solid #ffb3b3;
+      }
+
+      .message-box {
+        background: #fff5f5;
+        padding: 25px;
+        border-radius: 30px;
+        margin: 25px 0;
+        border: 2px dotted #ff9999;
+      }
+
+      .message-box p {
+        font-size: 1.2rem;
+        color: #663333;
+        margin: 15px 0;
+        line-height: 1.6;
+      }
+
+      .message-box .question {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #ff4d4d;
+        text-align: center;
+        margin: 20px 0;
+      }
+
+      .handwritten {
+        font-family: 'Shadows Into Light', cursive;
+        font-size: 1.5rem;
+      }
+
+      .options {
+        display: flex;
+        gap: 25px;
+        justify-content: center;
+        margin: 40px 0;
+        flex-wrap: wrap;
+      }
+
+      .option-btn {
+        padding: 18px 45px;
+        font-size: 1.8rem;
+        font-weight: 700;
+        border: none;
+        border-radius: 60px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        box-shadow: 0 7px 0 #b3b3b3;
+        font-family: 'Quicksand', sans-serif;
+        border: 3px solid white;
+      }
+
+      .option-btn:active {
+        transform: translateY(5px);
+        box-shadow: 0 2px 0 #b3b3b3;
+      }
+
+      .yes-btn {
+        background: #ffb3b3;
+        color: #660000;
+        box-shadow: 0 7px 0 #cc7a7a;
+      }
+
+      .yes-btn:hover {
+        background: #ffa0a0;
+        transform: scale(1.05);
+      }
+
+      .no-btn {
+        background: #cdcdcd;
+        color: #333;
+        box-shadow: 0 7px 0 #8f8f8f;
+      }
+
+      .no-btn:hover {
+        background: #bfbfbf;
+      }
+
+      .reaction-box {
+        background: #ffecec;
+        border-radius: 40px;
+        padding: 25px;
+        margin-top: 20px;
+        border: 3px solid #ffc2c2;
+        min-height: 150px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .reaction-text {
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: #4d1a1a;
+        margin-bottom: 10px;
+        text-align: center;
+      }
+
+      .reaction-subtext {
+        font-size: 1.2rem;
+        color: #994d4d;
+        font-style: italic;
+        text-align: center;
+      }
+
+      .counter {
+        font-size: 1rem;
+        color: #b37373;
+        margin: 15px 0;
+        background: #fff;
+        padding: 5px 15px;
+        border-radius: 30px;
+        display: inline-block;
+      }
+
+      .footer-note {
+        margin-top: 20px;
+        text-align: center;
+        font-size: 1rem;
+        color: #b30000;
+        cursor: pointer;
+        background: #ffe0e0;
+        padding: 10px;
+        border-radius: 30px;
+        transition: background 0.3s;
+      }
+
+      .footer-note:hover {
+        background: #ffc6c6;
+      }
+
+      @media (max-width: 600px) {
+        .header h1 {
+          font-size: 3rem;
+        }
+
+        .option-btn {
+          padding: 15px 25px;
+          font-size: 1.4rem;
+        }
+
+        .container {
+          margin: 40px 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="post-it">Tengo nervios...</div>
+    <div class="post-it">¿Qué dirá?</div>
+    <div class="post-it">Ojalá que sí</div>
+    <div class="post-it">Corazón latiendo fuerte</div>
+    <div class="container">
+      <div class="handmade-card">
+        <div class="sticker"> PARA BETSY DESIREE </div>
+        <div class="header">
+          <h1>¡HOLI MI AMOR!</h1>
+          <p>He estado pensando...</p>
+        </div>
+        <div class="message-box">
+          <p>Hoy es 14 de febrero, y no sabes cuánto he esperado este día para preguntarte algo...</p>
+          <p>He estado ensayando frente al espejo, pero me pongo nervioso, así que iré directo al grano:</p>
+          <div class="question"> ¿QUIERES SER MI SAN VALENTÍN? </div>
+          <p class="handwritten">(Puedes elegir la opción que quieras, pero si dices que no, prometo no llorar... mucho)</p>
+        </div>
+        <div class="options">
+          <button class="option-btn yes-btn" onclick="respuestaSi()"> Sí, claro </button>
+          <button class="option-btn no-btn" id="btnNo" onclick="respuestaNo()"> No, lo siento </button>
+        </div>
+        <div class="counter" id="contador"> Veces que has dicho no: 0 </div>
+        <div class="reaction-box" id="reaccion">
+          <div class="reaction-text"> Esperando tu respuesta... </div>
+          <div class="reaction-subtext"> (no hay presión, pero el corazón me late rápido) </div>
+        </div>
+        <div class="footer-note" onclick="mostrarMensaje()"> Haz clic aquí si necesitas un empujoncito </div>
+      </div>
+    </div>
+    <script>
+      let intentosNo = 0;
+      let yaDijoSi = false;
+      let corazonesGenerados = 0; // Contador de corazones (opcional)
+      const frasesSi = [{
+        principal: "¡LO SABÍA!",
+        secundario: "Sabía que dirías que sí, ¡me haces muy feliz!"
+      }, {
+        principal: "¡MEJOR REGALO!",
+        secundario: "Este San Valentín va a ser increíble contigo."
+      }, {
+        principal: "¡Yupi!",
+        secundario: "Ya estoy pensando en planes divertidos para celebrar."
+      }, {
+        principal: "¡Corazón contento!",
+        secundario: "Prometo hacerte reír y pasar un día genial."
+      }];
+      const frasesNo = [{
+        principal: "Oh, vaya...",
+        secundario: "Bueno, al menos lo intenté. ¿Segura que no quieres reconsiderarlo?"
+      }, {
+        principal: "Mi corazón acaba de romperse un poquito",
+        secundario: "Pero respeto tu decisión... aunque duela."
+      }, {
+        principal: "Duele menos de lo que esperaba... miento, duele igual",
+        secundario: "¿Un chocolate te haría cambiar de opinión?"
+      }, {
+        principal: "¿Estás segura?",
+        secundario: "Porque tengo un plan infalible: pizza, peli y abrazos."
+      }, {
+        principal: "Bueno...",
+        secundario: "Al menos seremos amigos... ¿o también me quitas eso?"
+      }];
+      const mensajesEmpujon = ["Pizza gratis si dices que sí (mentira, pero podría ser verdad)", "Dato curioso: el 90% de las personas que dicen que sí son más felices (estadística inventada)", "Mira este perrito: ¿a que quieres decir que sí ahora?", "Te prometo un día lleno de memes y risas", "Si dices que sí, te ganas un abrazo virtual (y real si quieres)", "Las rosas son rojas, las violetas azules, no digas que no, o sacaré los memes más cutres"];
+      // Función para crear un corazón flotante
+      function crearCorazon() {
+        let corazon = document.createElement('div');
+        corazon.innerHTML = '❤️';
+        corazon.style.position = 'absolute';
+        corazon.style.left = Math.random() * 100 + '%';
+        corazon.style.top = Math.random() * 100 + '%';
+        corazon.style.fontSize = (Math.random() * 20 + 20) + 'px'; // Tamaño aleatorio entre 20 y 40px
+        corazon.style.pointerEvents = 'none';
+        corazon.style.zIndex = '1000';
+        corazon.style.animation = 'floatPostIt 2s ease-out';
+        corazon.style.opacity = '0.8';
+        document.body.appendChild(corazon);
+        setTimeout(() => corazon.remove(), 2000);
+      }
+
+      function respuestaSi() {
+        // Si es la primera vez que dice que sí, mostrar mensaje y deshabilitar botón No
+        if (!yaDijoSi) {
+          yaDijoSi = true;
+          const random = frasesSi[Math.floor(Math.random() * frasesSi.length)];
+          document.getElementById('reaccion').innerHTML = `
+                    
+					<div class="reaction-text">${random.principal}</div>
+					<div class="reaction-subtext">${random.secundario}</div>
+                `;
+          // Deshabilitar botón no
+          const btnNo = document.getElementById('btnNo');
+          btnNo.disabled = true;
+          btnNo.style.opacity = '0.5';
+          btnNo.style.cursor = 'not-allowed';
+        }
+        // Cada clic en Sí genera un corazón (uno por uno)
+        crearCorazon();
+        // Opcional: mostrar un mensaje cada ciertos corazones
+        corazonesGenerados++;
+        if (corazonesGenerados % 5 === 0) {
+          // Cada 5 corazones, un mensaje extra (puedes quitarlo si no quieres)
+          const reaccionDiv = document.getElementById('reaccion');
+          const subtext = document.createElement('div');
+          subtext.className = 'reaction-subtext';
+          subtext.textContent = `¡Ya van ${corazonesGenerados} corazones! 💕`;
+          reaccionDiv.appendChild(subtext);
+          // Desaparece después de 2 segundos
+          setTimeout(() => {
+            if (subtext.parentNode) subtext.remove();
+          }, 2000);
+        }
+      }
+
+      function respuestaNo() {
+        if (yaDijoSi) return;
+        intentosNo++;
+        document.getElementById('contador').innerHTML = `Veces que has dicho no: ${intentosNo}`;
+        const btnNo = document.getElementById('btnNo');
+        const btnSi = document.querySelector('.yes-btn');
+        // Respuesta según intentos
+        let frase;
+        if (intentosNo <= frasesNo.length) {
+          frase = frasesNo[intentosNo - 1];
+        } else {
+          frase = {
+            principal: "¿Otra vez?",
+            secundario: "Eres persistente... pero yo también. El botón de sí está cada vez más grande."
+          };
+        }
+        document.getElementById('reaccion').innerHTML = `
+                
+					<div class="reaction-text">${frase.principal}</div>
+					<div class="reaction-subtext">${frase.secundario}</div>
+            `;
+        // Efectos cómicos
+        if (intentosNo >= 3) {
+          btnNo.style.transform = `translateX(${Math.sin(intentosNo) * 8}px)`;
+        }
+        if (intentosNo >= 5) {
+          btnSi.style.transform = `scale(${1 + (intentosNo - 4) * 0.15})`;
+          btnSi.style.transition = 'transform 0.3s';
+        }
+        if (intentosNo >= 7) {
+          btnNo.style.transform = `scale(0.8)`;
+        }
+        if (intentosNo >= 10) {
+          btnNo.style.display = 'none';
+          document.getElementById('reaccion').innerHTML += ' < div class = "reaction-subtext" > El botón "No"
+          se ha ido a tomar un café... < /div>';
+          setTimeout(() => {
+            if (!yaDijoSi) {
+              respuestaSi();
+            }
+          }, 2000);
+        }
+      }
+
+      function mostrarMensaje() {
+        const mensaje = mensajesEmpujon[Math.floor(Math.random() * mensajesEmpujon.length)];
+        alert('Mensajito: ' + mensaje);
+      }
+    </script>
+  </body>
+</html>
